@@ -49,7 +49,11 @@ static void* (*calloc)(unsigned long, unsigned long) = 0;
 static void (*free)(void*) = 0;
 static char** (*getargv)(void) = 0;
 static int (*getargc)(void) = 0;
-static char** environ = 0;
+// The ADDRESS of libkernel's environ variable (KERNEL_DLSYM gives a data
+// symbol's address), as in crt.c. It is read through at each dlopen; an
+// unset environment is passed as an empty one, never NULL.
+static char*** environ = 0;
+static char* empty_environ[1] = {0};
 
 
 /**
@@ -101,7 +105,8 @@ __dlopen(const char *filename, int flags) {
     __rtld_lib_append_dep(g_root, lib);
   }
 
-  __rtld_lib_init(lib, getargc(), getargv(), environ);
+  __rtld_lib_init(lib, getargc(), getargv(),
+		  (environ && *environ) ? *environ : empty_environ);
 
   g_dlerrno = 0;
 
