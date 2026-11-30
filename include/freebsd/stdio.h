@@ -490,6 +490,21 @@ int	__srget(FILE *);
 int	__swbuf(int, FILE *);
 
 /*
+ * Under __SCE__ none of the macros below that read or write a FILE directly
+ * are defined (__sgetc, __sputc, __sfeof ... and the feof, ferror, clearerr,
+ * fileno, getc, putc, getchar, putchar and *_unlocked macros built on them),
+ * so every call goes to the real function in Sony's C library. The macros
+ * assume FreeBSD's FILE layout, which Sony's FILE is not known to share.
+ * crt sets __isthreaded, so the plain forms would call the functions anyway,
+ * but the *_unlocked forms always take the inline path, and programs reach
+ * them without naming them: bash's unlocked-io.h, for one, turns putchar into
+ * putchar_unlocked whenever that is defined. Every function those macros
+ * stand for is exported by Sony's library (sce_stubs/libSceLibcInternal.c)
+ * except fputc_unlocked, which is mapped to putc_unlocked (the same function
+ * in FreeBSD). Outside __SCE__ this header is FreeBSD's.
+ */
+#ifndef __SCE__
+/*
  * The __sfoo macros are here so that we can
  * define function versions in the C library.
  */
@@ -514,6 +529,7 @@ static __inline int __sputc(int _c, FILE *_p) {
 			__swbuf((int)(c), p) : \
 		(*(p)->_p = (c), (int)*(p)->_p++))
 #endif
+#endif /* !__SCE__ */
 
 #ifndef __LIBC_ISTHREADED_DECLARED
 #define __LIBC_ISTHREADED_DECLARED
@@ -522,6 +538,13 @@ extern int __isthreaded;
 
 #ifndef __cplusplus
 
+#ifdef __SCE__
+/* See the comment above __sgetc: only this one mapping remains,
+   visible where FreeBSD's own macro and prototype are. */
+#if __BSD_VISIBLE
+#define	fputc_unlocked(c, p)	(putc_unlocked)(c, p)
+#endif
+#else /* !__SCE__ */
 #define	__sfeof(p)	(((p)->_flags & __SEOF) != 0)
 #define	__sferror(p)	(((p)->_flags & __SERR) != 0)
 #define	__sclearerr(p)	((void)((p)->_flags &= ~(__SERR|__SEOF)))
@@ -560,6 +583,7 @@ extern int __isthreaded;
 #define	getchar_unlocked()	getc_unlocked(stdin)
 #define	putchar_unlocked(x)	putc_unlocked(x, stdout)
 #endif
+#endif /* __SCE__ */
 #endif /* __cplusplus */
 
 __END_DECLS

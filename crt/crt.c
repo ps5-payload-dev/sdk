@@ -90,7 +90,17 @@ payload_run(void) {
   char** (*getargv)(void) = 0;
   int (*getargc)(void) = 0;
   rtld_lib_t* lib = 0;
-  char** environ = 0;
+  /*
+   * KERNEL_DLSYM gives the ADDRESS of a data symbol (as with __isthreaded in
+   * payload_init), so `environ` here is the address of libkernel's environ
+   * variable, and the environment is what it points to. main() and the
+   * .init constructors get the environment itself as envp, or an empty one
+   * if the variable is missing or unset: a program walking envp must never
+   * be handed NULL. rtld_dlfcn.c does the same for dlopen.
+   */
+  static char* empty_environ[1] = {0};
+  char*** environ = 0;
+  char** envp = empty_environ;
   char** argv = 0;
   int argc = 0;
   int err = 0;
@@ -105,6 +115,9 @@ payload_run(void) {
     if(!(KERNEL_DLSYM(0x2001, environ))) {
       environ = 0;
     }
+  }
+  if(environ && *environ) {
+    envp = *environ;
   }
 
   if(!(KERNEL_DLSYM(0x1, __progname))) {
@@ -124,14 +137,14 @@ payload_run(void) {
   }
 
   // run .init constructors
-  if((err=__rtld_lib_init(lib, argc, argv, environ))) {
+  if((err=__rtld_lib_init(lib, argc, argv, envp))) {
     __rtld_lib_close(lib);
     __rtld_lib_destroy(lib);
     return err;
   }
 
   // run the actual payload
-  err = main(argc, argv, environ);
+  err = main(argc, argv, envp);
   if(payload_args->payloadout) {
     *payload_args->payloadout = err;
   }
