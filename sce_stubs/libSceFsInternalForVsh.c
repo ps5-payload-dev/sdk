@@ -59,6 +59,26 @@ asm(".global sceBdSchedStopScheduling\n"
     ".type sceBdSchedStopScheduling @function\n"
     "sceBdSchedStopScheduling:\n");
 
+asm(".global sceFsBfsAllocateAdditionalContents\n"
+    ".type sceFsBfsAllocateAdditionalContents @function\n"
+    "sceFsBfsAllocateAdditionalContents:\n");
+
+asm(".global sceFsBfsAllocateGameImage\n"
+    ".type sceFsBfsAllocateGameImage @function\n"
+    "sceFsBfsAllocateGameImage:\n");
+
+asm(".global sceFsBfsAllocatePatchImage\n"
+    ".type sceFsBfsAllocatePatchImage @function\n"
+    "sceFsBfsAllocatePatchImage:\n");
+
+asm(".global sceFsBfsAllocateSaveData\n"
+    ".type sceFsBfsAllocateSaveData @function\n"
+    "sceFsBfsAllocateSaveData:\n");
+
+asm(".global sceFsBfsAllocateTrophyData\n"
+    ".type sceFsBfsAllocateTrophyData @function\n"
+    "sceFsBfsAllocateTrophyData:\n");
+
 asm(".global sceFsBfsApplyPatch\n"
     ".type sceFsBfsApplyPatch @function\n"
     "sceFsBfsApplyPatch:\n");
@@ -95,6 +115,18 @@ asm(".global sceFsBfsContainerUpdate\n"
     ".type sceFsBfsContainerUpdate @function\n"
     "sceFsBfsContainerUpdate:\n");
 
+asm(".global sceFsBfsCopyFile\n"
+    ".type sceFsBfsCopyFile @function\n"
+    "sceFsBfsCopyFile:\n");
+
+asm(".global sceFsBfsCreateFakeSpace\n"
+    ".type sceFsBfsCreateFakeSpace @function\n"
+    "sceFsBfsCreateFakeSpace:\n");
+
+asm(".global sceFsBfsDeleteFakeSpace\n"
+    ".type sceFsBfsDeleteFakeSpace @function\n"
+    "sceFsBfsDeleteFakeSpace:\n");
+
 asm(".global sceFsBfsExtendFile\n"
     ".type sceFsBfsExtendFile @function\n"
     "sceFsBfsExtendFile:\n");
@@ -123,13 +155,33 @@ asm(".global sceFsBfsGetBindStatus\n"
     ".type sceFsBfsGetBindStatus @function\n"
     "sceFsBfsGetBindStatus:\n");
 
+asm(".global sceFsBfsGetBlockStatus\n"
+    ".type sceFsBfsGetBlockStatus @function\n"
+    "sceFsBfsGetBlockStatus:\n");
+
+asm(".global sceFsBfsGetCapacityInfoForTelemetry\n"
+    ".type sceFsBfsGetCapacityInfoForTelemetry @function\n"
+    "sceFsBfsGetCapacityInfoForTelemetry:\n");
+
 asm(".global sceFsBfsGetContainers\n"
     ".type sceFsBfsGetContainers @function\n"
     "sceFsBfsGetContainers:\n");
 
+asm(".global sceFsBfsGetFileSize\n"
+    ".type sceFsBfsGetFileSize @function\n"
+    "sceFsBfsGetFileSize:\n");
+
 asm(".global sceFsBfsGetMapping\n"
     ".type sceFsBfsGetMapping @function\n"
     "sceFsBfsGetMapping:\n");
+
+asm(".global sceFsBfsGetRwDeactivateStatus\n"
+    ".type sceFsBfsGetRwDeactivateStatus @function\n"
+    "sceFsBfsGetRwDeactivateStatus:\n");
+
+asm(".global sceFsBfsGetRwDeactivateStatusForShutdown\n"
+    ".type sceFsBfsGetRwDeactivateStatusForShutdown @function\n"
+    "sceFsBfsGetRwDeactivateStatusForShutdown:\n");
 
 asm(".global sceFsBfsGetSCFStatus\n"
     ".type sceFsBfsGetSCFStatus @function\n"
@@ -150,6 +202,10 @@ asm(".global sceFsBfsMount\n"
 asm(".global sceFsBfsTrim\n"
     ".type sceFsBfsTrim @function\n"
     "sceFsBfsTrim:\n");
+
+asm(".global sceFsBfsUnmount\n"
+    ".type sceFsBfsUnmount @function\n"
+    "sceFsBfsUnmount:\n");
 
 asm(".global sceFsBfsUnprotect\n"
     ".type sceFsBfsUnprotect @function\n"
@@ -191,6 +247,14 @@ asm(".global sceFsCreatePprPfsTrophyDataImage\n"
     ".type sceFsCreatePprPfsTrophyDataImage @function\n"
     "sceFsCreatePprPfsTrophyDataImage:\n");
 
+asm(".global sceFsCreateWorkspace\n"
+    ".type sceFsCreateWorkspace @function\n"
+    "sceFsCreateWorkspace:\n");
+
+asm(".global sceFsDeleteWorkspace\n"
+    ".type sceFsDeleteWorkspace @function\n"
+    "sceFsDeleteWorkspace:\n");
+
 asm(".global sceFsDeviceAlignedPread\n"
     ".type sceFsDeviceAlignedPread @function\n"
     "sceFsDeviceAlignedPread:\n");
@@ -206,6 +270,10 @@ asm(".global sceFsDevpfsA53IocGetBuildMetadataStatus\n"
 asm(".global sceFsDevpfsAllocateFile\n"
     ".type sceFsDevpfsAllocateFile @function\n"
     "sceFsDevpfsAllocateFile:\n");
+
+asm(".global sceFsDevpfsAllocateFile2\n"
+    ".type sceFsDevpfsAllocateFile2 @function\n"
+    "sceFsDevpfsAllocateFile2:\n");
 
 asm(".global sceFsDevpfsAllocateSparseFile\n"
     ".type sceFsDevpfsAllocateSparseFile @function\n"
@@ -331,6 +399,14 @@ asm(".global sceFsExfatfsMkfs\n"
     ".type sceFsExfatfsMkfs @function\n"
     "sceFsExfatfsMkfs:\n");
 
+asm(".global sceFsExfatfsMountForCronos\n"
+    ".type sceFsExfatfsMountForCronos @function\n"
+    "sceFsExfatfsMountForCronos:\n");
+
+asm(".global sceFsExfatfsUnmount\n"
+    ".type sceFsExfatfsUnmount @function\n"
+    "sceFsExfatfsUnmount:\n");
+
 asm(".global sceFsExtUSBSchedDestroy\n"
     ".type sceFsExtUSBSchedDestroy @function\n"
     "sceFsExtUSBSchedDestroy:\n");
@@ -362,6 +438,22 @@ asm(".global sceFsExternalStorageVerifyMetadata\n"
 asm(".global sceFsFetchWorkspaceFileMetadata\n"
     ".type sceFsFetchWorkspaceFileMetadata @function\n"
     "sceFsFetchWorkspaceFileMetadata:\n");
+
+asm(".global sceFsFgcEmuDisable\n"
+    ".type sceFsFgcEmuDisable @function\n"
+    "sceFsFgcEmuDisable:\n");
+
+asm(".global sceFsFgcEmuEnable\n"
+    ".type sceFsFgcEmuEnable @function\n"
+    "sceFsFgcEmuEnable:\n");
+
+asm(".global sceFsFgcEmuInitializeParams\n"
+    ".type sceFsFgcEmuInitializeParams @function\n"
+    "sceFsFgcEmuInitializeParams:\n");
+
+asm(".global sceFsFgcEmuSetParams\n"
+    ".type sceFsFgcEmuSetParams @function\n"
+    "sceFsFgcEmuSetParams:\n");
 
 asm(".global sceFsGetAttribute\n"
     ".type sceFsGetAttribute @function\n"
@@ -443,6 +535,14 @@ asm(".global sceFsInitCreatePprPfsSaveDataOpt\n"
     ".type sceFsInitCreatePprPfsSaveDataOpt @function\n"
     "sceFsInitCreatePprPfsSaveDataOpt:\n");
 
+asm(".global sceFsInitCreateWorkspaceOpt\n"
+    ".type sceFsInitCreateWorkspaceOpt @function\n"
+    "sceFsInitCreateWorkspaceOpt:\n");
+
+asm(".global sceFsInitDeleteWorkspaceOpt\n"
+    ".type sceFsInitDeleteWorkspaceOpt @function\n"
+    "sceFsInitDeleteWorkspaceOpt:\n");
+
 asm(".global sceFsInitMountDownloadDataOpt\n"
     ".type sceFsInitMountDownloadDataOpt @function\n"
     "sceFsInitMountDownloadDataOpt:\n");
@@ -470,6 +570,10 @@ asm(".global sceFsInitMountSaveDataOpt\n"
 asm(".global sceFsInitMountTrophyDataOpt\n"
     ".type sceFsInitMountTrophyDataOpt @function\n"
     "sceFsInitMountTrophyDataOpt:\n");
+
+asm(".global sceFsInitMountWorkspaceOpt\n"
+    ".type sceFsInitMountWorkspaceOpt @function\n"
+    "sceFsInitMountWorkspaceOpt:\n");
 
 asm(".global sceFsInitUmountDownloadDataOpt\n"
     ".type sceFsInitUmountDownloadDataOpt @function\n"
@@ -499,9 +603,17 @@ asm(".global sceFsInitUmountTrophyDataOpt\n"
     ".type sceFsInitUmountTrophyDataOpt @function\n"
     "sceFsInitUmountTrophyDataOpt:\n");
 
+asm(".global sceFsInitUmountWorkspaceOpt\n"
+    ".type sceFsInitUmountWorkspaceOpt @function\n"
+    "sceFsInitUmountWorkspaceOpt:\n");
+
 asm(".global sceFsInitWorkspaceFileMetadataParam\n"
     ".type sceFsInitWorkspaceFileMetadataParam @function\n"
     "sceFsInitWorkspaceFileMetadataParam:\n");
+
+asm(".global sceFsIsActiveBankSystem\n"
+    ".type sceFsIsActiveBankSystem @function\n"
+    "sceFsIsActiveBankSystem:\n");
 
 asm(".global sceFsIsActiveBankSystemEx\n"
     ".type sceFsIsActiveBankSystemEx @function\n"
@@ -559,6 +671,14 @@ asm(".global sceFsM2StorageFsckWithMM\n"
     ".type sceFsM2StorageFsckWithMM @function\n"
     "sceFsM2StorageFsckWithMM:\n");
 
+asm(".global sceFsM2StorageGetDebugInfo\n"
+    ".type sceFsM2StorageGetDebugInfo @function\n"
+    "sceFsM2StorageGetDebugInfo:\n");
+
+asm(".global sceFsM2StorageGetDeviceInfo\n"
+    ".type sceFsM2StorageGetDeviceInfo @function\n"
+    "sceFsM2StorageGetDeviceInfo:\n");
+
 asm(".global sceFsM2StorageGetM2UniqueId\n"
     ".type sceFsM2StorageGetM2UniqueId @function\n"
     "sceFsM2StorageGetM2UniqueId:\n");
@@ -570,6 +690,14 @@ asm(".global sceFsM2StorageInitialize\n"
 asm(".global sceFsM2StorageMount\n"
     ".type sceFsM2StorageMount @function\n"
     "sceFsM2StorageMount:\n");
+
+asm(".global sceFsM2StorageQAC\n"
+    ".type sceFsM2StorageQAC @function\n"
+    "sceFsM2StorageQAC:\n");
+
+asm(".global sceFsM2StorageThermalShutdownTest\n"
+    ".type sceFsM2StorageThermalShutdownTest @function\n"
+    "sceFsM2StorageThermalShutdownTest:\n");
 
 asm(".global sceFsM2StorageUnmount\n"
     ".type sceFsM2StorageUnmount @function\n"
@@ -615,6 +743,10 @@ asm(".global sceFsMountPprPkg\n"
     ".type sceFsMountPprPkg @function\n"
     "sceFsMountPprPkg:\n");
 
+asm(".global sceFsMountPprSaveData\n"
+    ".type sceFsMountPprSaveData @function\n"
+    "sceFsMountPprSaveData:\n");
+
 asm(".global sceFsMountSaveData\n"
     ".type sceFsMountSaveData @function\n"
     "sceFsMountSaveData:\n");
@@ -622,6 +754,46 @@ asm(".global sceFsMountSaveData\n"
 asm(".global sceFsMountTrophyData\n"
     ".type sceFsMountTrophyData @function\n"
     "sceFsMountTrophyData:\n");
+
+asm(".global sceFsMountWorkspace\n"
+    ".type sceFsMountWorkspace @function\n"
+    "sceFsMountWorkspace:\n");
+
+asm(".global sceFsNTBAddDevice\n"
+    ".type sceFsNTBAddDevice @function\n"
+    "sceFsNTBAddDevice:\n");
+
+asm(".global sceFsNTBCreatePartitionTable\n"
+    ".type sceFsNTBCreatePartitionTable @function\n"
+    "sceFsNTBCreatePartitionTable:\n");
+
+asm(".global sceFsNTBCreateSavedataSnapshot\n"
+    ".type sceFsNTBCreateSavedataSnapshot @function\n"
+    "sceFsNTBCreateSavedataSnapshot:\n");
+
+asm(".global sceFsNTBCronosUserPersonalizedKey\n"
+    ".type sceFsNTBCronosUserPersonalizedKey @function\n"
+    "sceFsNTBCronosUserPersonalizedKey:\n");
+
+asm(".global sceFsNTBGetAttachedDeviceType\n"
+    ".type sceFsNTBGetAttachedDeviceType @function\n"
+    "sceFsNTBGetAttachedDeviceType:\n");
+
+asm(".global sceFsNTBGetDeviceInfo\n"
+    ".type sceFsNTBGetDeviceInfo @function\n"
+    "sceFsNTBGetDeviceInfo:\n");
+
+asm(".global sceFsNTBInvalidateBlockRange\n"
+    ".type sceFsNTBInvalidateBlockRange @function\n"
+    "sceFsNTBInvalidateBlockRange:\n");
+
+asm(".global sceFsNTBRemoveDevice\n"
+    ".type sceFsNTBRemoveDevice @function\n"
+    "sceFsNTBRemoveDevice:\n");
+
+asm(".global sceFsNTBVerifyPartitionTable\n"
+    ".type sceFsNTBVerifyPartitionTable @function\n"
+    "sceFsNTBVerifyPartitionTable:\n");
 
 asm(".global sceFsNewfsDefault\n"
     ".type sceFsNewfsDefault @function\n"
@@ -655,6 +827,10 @@ asm(".global sceFsPartitionTrim\n"
     ".type sceFsPartitionTrim @function\n"
     "sceFsPartitionTrim:\n");
 
+asm(".global sceFsPathMappingResolve\n"
+    ".type sceFsPathMappingResolve @function\n"
+    "sceFsPathMappingResolve:\n");
+
 asm(".global sceFsPlaygoDisable\n"
     ".type sceFsPlaygoDisable @function\n"
     "sceFsPlaygoDisable:\n");
@@ -671,9 +847,41 @@ asm(".global sceFsPlaygoSetParams\n"
     ".type sceFsPlaygoSetParams @function\n"
     "sceFsPlaygoSetParams:\n");
 
+asm(".global sceFsPprSaveDataConvertSize\n"
+    ".type sceFsPprSaveDataConvertSize @function\n"
+    "sceFsPprSaveDataConvertSize:\n");
+
+asm(".global sceFsPprSaveDataConvertToCoW\n"
+    ".type sceFsPprSaveDataConvertToCoW @function\n"
+    "sceFsPprSaveDataConvertToCoW:\n");
+
+asm(".global sceFsPprSaveDataGetBlkBitmap\n"
+    ".type sceFsPprSaveDataGetBlkBitmap @function\n"
+    "sceFsPprSaveDataGetBlkBitmap:\n");
+
+asm(".global sceFsPs4SaveDataGetBlkBitmap\n"
+    ".type sceFsPs4SaveDataGetBlkBitmap @function\n"
+    "sceFsPs4SaveDataGetBlkBitmap:\n");
+
 asm(".global sceFsReserveCluster\n"
     ".type sceFsReserveCluster @function\n"
     "sceFsReserveCluster:\n");
+
+asm(".global sceFsSaveDataDisableWriteThrottling\n"
+    ".type sceFsSaveDataDisableWriteThrottling @function\n"
+    "sceFsSaveDataDisableWriteThrottling:\n");
+
+asm(".global sceFsSaveDataGetBlockNumber\n"
+    ".type sceFsSaveDataGetBlockNumber @function\n"
+    "sceFsSaveDataGetBlockNumber:\n");
+
+asm(".global sceFsSaveDataGetImageType\n"
+    ".type sceFsSaveDataGetImageType @function\n"
+    "sceFsSaveDataGetImageType:\n");
+
+asm(".global sceFsSaveDataTrimDeviceFile\n"
+    ".type sceFsSaveDataTrimDeviceFile @function\n"
+    "sceFsSaveDataTrimDeviceFile:\n");
 
 asm(".global sceFsSetAttribute\n"
     ".type sceFsSetAttribute @function\n"
@@ -711,9 +919,17 @@ asm(".global sceFsTransactionPprNoCowSaveDataMount\n"
     ".type sceFsTransactionPprNoCowSaveDataMount @function\n"
     "sceFsTransactionPprNoCowSaveDataMount:\n");
 
+asm(".global sceFsTransactionPprNoCowSaveDataMountEx\n"
+    ".type sceFsTransactionPprNoCowSaveDataMountEx @function\n"
+    "sceFsTransactionPprNoCowSaveDataMountEx:\n");
+
 asm(".global sceFsTransactionPprSaveDataMount\n"
     ".type sceFsTransactionPprSaveDataMount @function\n"
     "sceFsTransactionPprSaveDataMount:\n");
+
+asm(".global sceFsTransactionPprSaveDataMountEx\n"
+    ".type sceFsTransactionPprSaveDataMountEx @function\n"
+    "sceFsTransactionPprSaveDataMountEx:\n");
 
 asm(".global sceFsTransactionSaveDataInitMountOpt\n"
     ".type sceFsTransactionSaveDataInitMountOpt @function\n"
@@ -727,6 +943,14 @@ asm(".global sceFsTransactionSaveDataReadParam\n"
     ".type sceFsTransactionSaveDataReadParam @function\n"
     "sceFsTransactionSaveDataReadParam:\n");
 
+asm(".global sceFsTransactionSaveDataReadParamEx\n"
+    ".type sceFsTransactionSaveDataReadParamEx @function\n"
+    "sceFsTransactionSaveDataReadParamEx:\n");
+
+asm(".global sceFsTransactionSaveDataReadParamEx2\n"
+    ".type sceFsTransactionSaveDataReadParamEx2 @function\n"
+    "sceFsTransactionSaveDataReadParamEx2:\n");
+
 asm(".global sceFsTransactionSaveDataUmount\n"
     ".type sceFsTransactionSaveDataUmount @function\n"
     "sceFsTransactionSaveDataUmount:\n");
@@ -734,6 +958,14 @@ asm(".global sceFsTransactionSaveDataUmount\n"
 asm(".global sceFsTransactionSaveDataWriteParam\n"
     ".type sceFsTransactionSaveDataWriteParam @function\n"
     "sceFsTransactionSaveDataWriteParam:\n");
+
+asm(".global sceFsTransactionSaveDataWriteParamEx\n"
+    ".type sceFsTransactionSaveDataWriteParamEx @function\n"
+    "sceFsTransactionSaveDataWriteParamEx:\n");
+
+asm(".global sceFsTransactionSaveDataWriteParamEx2\n"
+    ".type sceFsTransactionSaveDataWriteParamEx2 @function\n"
+    "sceFsTransactionSaveDataWriteParamEx2:\n");
 
 asm(".global sceFsTransactionStart\n"
     ".type sceFsTransactionStart @function\n"
@@ -847,6 +1079,10 @@ asm(".global sceFsUfsMkfs\n"
     ".type sceFsUfsMkfs @function\n"
     "sceFsUfsMkfs:\n");
 
+asm(".global sceFsUfsMkfsForCronos\n"
+    ".type sceFsUfsMkfsForCronos @function\n"
+    "sceFsUfsMkfsForCronos:\n");
+
 asm(".global sceFsUfsMkfsForExternalHDD\n"
     ".type sceFsUfsMkfsForExternalHDD @function\n"
     "sceFsUfsMkfsForExternalHDD:\n");
@@ -866,6 +1102,10 @@ asm(".global sceFsUfsMkfsProsperoDownloadData\n"
 asm(".global sceFsUfsMkfsWithFixedCylinderGroupSize\n"
     ".type sceFsUfsMkfsWithFixedCylinderGroupSize @function\n"
     "sceFsUfsMkfsWithFixedCylinderGroupSize:\n");
+
+asm(".global sceFsUfsMountForCronos\n"
+    ".type sceFsUfsMountForCronos @function\n"
+    "sceFsUfsMountForCronos:\n");
 
 asm(".global sceFsUfsReallocateSparseFile\n"
     ".type sceFsUfsReallocateSparseFile @function\n"
@@ -894,6 +1134,10 @@ asm(".global sceFsUfsSeekHoleInFile\n"
 asm(".global sceFsUfsStopOperation\n"
     ".type sceFsUfsStopOperation @function\n"
     "sceFsUfsStopOperation:\n");
+
+asm(".global sceFsUfsUnmountForCronos\n"
+    ".type sceFsUfsUnmountForCronos @function\n"
+    "sceFsUfsUnmountForCronos:\n");
 
 asm(".global sceFsUmountDownloadData\n"
     ".type sceFsUmountDownloadData @function\n"
@@ -938,6 +1182,10 @@ asm(".global sceFsUnbindPackages\n"
 asm(".global sceFsUpdatePackageMetadataApp0\n"
     ".type sceFsUpdatePackageMetadataApp0 @function\n"
     "sceFsUpdatePackageMetadataApp0:\n");
+
+asm(".global sceFsUpdatePackageMetadataFlexcont\n"
+    ".type sceFsUpdatePackageMetadataFlexcont @function\n"
+    "sceFsUpdatePackageMetadataFlexcont:\n");
 
 asm(".global sceFsWorkspaceCoreDump\n"
     ".type sceFsWorkspaceCoreDump @function\n"
