@@ -84,13 +84,13 @@ We welcome contributions, including those developed with the assistance of AI
 tools. However, contributors are responsible for the quality, correctness, and
 maintainability of their submissions. We do not accept automatically generated
 or low-effort issues and pull requests. In particular:
-- Do not submit AI-generated bug reports without manually verifying that the
-  described problem actually exists, and rewrite the bug report in your own words.
-- Do not submit AI-generated code without understanding, testing, and reviewing it.
-- Do not submit bulk-generated issues or pull requests. Each PR should address
-  a single issue.
-- Ensure that every contribution addresses a real problem or provides a clearly
-  justified improvement.
+ - Manually verify that the problem exists before reporting it.
+ - Write the report in your own words.
+ - Do not submit AI-generated code without understanding, testing, and reviewing it.
+ - Do not submit bulk-generated issues or pull requests. Each PR should address
+   a single issue.
+ - Ensure that every contribution addresses a real problem or provides a clearly
+   justified improvement.
 
 Issues and PRs that do not meet these guidelines will be closed without further
 explanation.
