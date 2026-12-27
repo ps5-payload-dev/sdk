@@ -85,7 +85,7 @@ tools. However, contributors are responsible for the quality, correctness, and
 maintainability of their submissions. We do not accept automatically generated
 or low-effort issues and pull requests. In particular:
 - Do not submit AI-generated bug reports without manually verifying that the
-  described problem actually exists.
+  described problem actually exists, and rewrite the bug report in your own words.
 - Do not submit AI-generated code without understanding, testing, and reviewing.
 - Do not submit bulk-generated issues or pull requests. Eatch PR should address
   a single issue.
