@@ -65,7 +65,7 @@ john@localhost:ps5-payload-dev/sdk$ make -C sce_stubs stubs
 john@localhost:ps5-payload-dev/sdk$ sudo make DESTDIR=/opt/ps5-payload-sdk install
 ```
 
-## Reporting bugs and making contributing
+## Reporting bugs and making contributions
 If you encounter a problem with the SDK, please [file a GitHub issue][issues].
 Before opening an issue, please:
 - Search existing issues to avoid duplicates.
