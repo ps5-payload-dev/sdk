@@ -31,9 +31,9 @@ john@localhost:ps5-payload-dev/sdk$ export LLVM_CONFIG=/opt/homebrew/opt/llvm@18
 john@localhost:ps5-payload-dev/sdk$ brew install socat cmake meson python && pip3 install pyelftools # optional
 ```
 
-## Quick-start
+## Quick start
 You can download a binary distribution of the SDK from [the latest release page][latest-rel],
-then install it to your local storage, e.g,
+then install it to your local storage, e.g.,
 ```console
 john@localhost:tmp$ wget https://github.com/ps5-payload-dev/sdk/releases/latest/download/ps5-payload-sdk.zip
 john@localhost:tmp$ sudo unzip -d /opt ps5-payload-sdk.zip
@@ -58,7 +58,7 @@ john@localhost:ps5-payload-dev/sdk$ sudo -E ./libcxx.sh # fetch, build, and inst
 
 ## Adding new SCE Libs
 If you have decrypted sprx files that you would like to interact with, you can
-build stubs for them as follows (Make sure you have already installed the optional dependencies for your OS):
+build stubs for them as follows (make sure you have already installed the optional dependencies for your OS):
 ```console
 john@localhost:ps5-payload-dev/sdk$ ln -s /path/to/sprx/libSceXYZ.sprx sce_stubs/libSceXYZ.sprx
 john@localhost:ps5-payload-dev/sdk$ make -C sce_stubs stubs
@@ -86,8 +86,8 @@ maintainability of their submissions. We do not accept automatically generated
 or low-effort issues and pull requests. In particular:
 - Do not submit AI-generated bug reports without manually verifying that the
   described problem actually exists, and rewrite the bug report in your own words.
-- Do not submit AI-generated code without understanding, testing, and reviewing.
-- Do not submit bulk-generated issues or pull requests. Eatch PR should address
+- Do not submit AI-generated code without understanding, testing, and reviewing it.
+- Do not submit bulk-generated issues or pull requests. Each PR should address
   a single issue.
 - Ensure that every contribution addresses a real problem or provides a clearly
   justified improvement.
@@ -96,8 +96,8 @@ Issues and PRs that do not meet these guidelines will be closed without further
 explanation.
 
 ## License
-Files in the folder include/freebsd are licenced under BSD licences.
-Unless otherwhise explicitly stated inside a file, the rest are licensed under
+Files in the folder include/freebsd are licensed under BSD licenses.
+Unless otherwise explicitly stated inside a file, the rest are licensed under
 the GPLv3+.
 
 [issues]: https://github.com/ps5-payload-dev/sdk/issues/new
