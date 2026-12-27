@@ -65,11 +65,35 @@ john@localhost:ps5-payload-dev/sdk$ make -C sce_stubs stubs
 john@localhost:ps5-payload-dev/sdk$ sudo make DESTDIR=/opt/ps5-payload-sdk install
 ```
 
-## Reporting Bugs
-If you encounter problems with the SDK, please [file a github issue][issues].
-If you plan on sending pull requests which affect more than a few lines of code,
-please file an issue before you start to work on you changes. This will allow us
-to discuss the solution properly before you commit time and effort.
+## Reporting bugs and making contributing
+If you encounter a problem with the SDK, please [file a GitHub issue][issues].
+Before opening an issue, please:
+- Search existing issues to avoid duplicates.
+- Provide a clear and concise description of the problem.
+- Include steps to reproduce the issue and relevant code examples or error
+  messages.
+- Write your report in English. Submissions in other languages will be closed
+  without further discussion.
+
+If you plan to submit a pull request that changes more than a few lines of code,
+please open an issue first so we can discuss the proposed changes. This helps
+ensure that the proposed solution aligns with the project's goals before you
+invest time implementing it.
+
+We welcome contributions, including those developed with the assistance of AI
+tools. However, contributors are responsible for the quality, correctness, and
+maintainability of their submissions. We do not accept automatically generated
+or low-effort issues and pull requests. In particular:
+- Do not submit AI-generated bug reports without manually verifying that the
+  described problem actually exists.
+- Do not submit AI-generated code without understanding, testing, and reviewing.
+- Do not submit bulk-generated issues or pull requests. Eatch PR should address
+  a single issue.
+- Ensure that every contribution addresses a real problem or provides a clearly
+  justified improvement.
+
+Issues and PRs that do not meet these guidelines will be closed without further
+explanation.
 
 ## License
 Files in the folder include/freebsd are licenced under BSD licences.
