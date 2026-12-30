@@ -671,6 +671,10 @@ asm(".global sceVideoOutUnregisterBuffers\n"
     ".type sceVideoOutUnregisterBuffers @function\n"
     "sceVideoOutUnregisterBuffers:\n");
 
+asm(".global sceVideoOutVrrUnpegFromFixedRate\n"
+    ".type sceVideoOutVrrUnpegFromFixedRate @function\n"
+    "sceVideoOutVrrUnpegFromFixedRate:\n");
+
 asm(".global sceVideoOutWaitVblank\n"
     ".type sceVideoOutWaitVblank @function\n"
     "sceVideoOutWaitVblank:\n");
